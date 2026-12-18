@@ -1,142 +1,90 @@
-// app/about/page.js
-"use client";
-
-import { useEffect, useState } from "react";
 import Profile from "@/components/public/about/Profile";
-import Founder from "@/components/public/about/Founder";
 import Vision from "@/components/public/about/Vision";
-import Committee from "@/components/public/about/Committee";
 import Features from "@/components/public/about/Features";
-import Roadmap from "@/components/public/about/Roadmap";
-import Policies from "@/components/public/about/Policies";
+import Committee from "@/components/public/about/Committee";
 import Faculty from "@/components/public/about/Faculty";
 import Staff from "@/components/public/about/Staff";
-import Roster from "@/components/public/about/Roster";
+import HashScrollHandler from "@/components/layout/HashScrollHandler";
+import { getSiteMetadata } from "@/config/siteConfig";
+import { getPublicFaculty, getPublicStaffs } from "@/lib/serverData";
 
-export default function AboutPage() {
-  const [aboutData] = useState({
-    profile: null,
-    founder: null,
-    vision: null,
-    committee: null,
-    features: null,
-    roadmap: null,
-    policies: null,
-    faculty: null,
-    staff: null,
-    roster: null,
-  });
+export const metadata = getSiteMetadata({ title: "আমাদের সম্পর্কে | About" });
 
-  const scrollToHash = (targetHash) => {
-    if (typeof window === "undefined") return;
-    const hash = targetHash || window.location.hash;
-    if (hash) {
-      const id = hash.replace("#", "");
-      if (id === "profile") {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        return;
-      }
-      const element = document.getElementById(id);
-      if (element) {
-        requestAnimationFrame(() => {
-          element.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-      }
-    }
-  };
+const LEGACY_HASH_ALIAS = {
+  founder: "committee",
+  testimonials: "vision",
+};
 
-  const handleSectionLoaded = (sectionId) => {
-    if (typeof window === "undefined") return;
-    const currentHash = window.location.hash?.replace("#", "");
-    if (currentHash === sectionId) {
-      // Allow slight delay for DOM heights and child components to settle
-      setTimeout(() => {
-        scrollToHash();
-      }, 50);
-    }
-  };
+export default async function AboutPage() {
+  const [faculty, staffs] = await Promise.all([
+    getPublicFaculty(),
+    getPublicStaffs(),
+  ]);
 
-  useEffect(() => {
-    // Scroll immediately on mount and after initial mount
-    scrollToHash();
-    const timer = setTimeout(scrollToHash, 250);
-    window.addEventListener("hashchange", scrollToHash);
-
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("hashchange", scrollToHash);
-    };
-  }, []);
+  const initialFaculty = Array.isArray(faculty?.data)
+    ? faculty.data
+    : Array.isArray(faculty)
+      ? faculty
+      : [];
+  const initialStaffs = Array.isArray(staffs?.data)
+    ? staffs.data
+    : Array.isArray(staffs)
+      ? staffs
+      : [];
 
   return (
-    <div className="scroll-smooth min-h-screen bg-gray-50 dark:bg-slate-900">
-      {/* প্রতিটি সেকশনে scroll-mt-24 ক্লাসটি যুক্ত করা হয়েছে */}
+    <div className="page-wrapper scroll-smooth">
+      <HashScrollHandler
+        topHashes={["profile"]}
+        legacyAliases={LEGACY_HASH_ALIAS}
+      />
+
+      {/* 1. Hero / Institutional Identity & Motto */}
       <section
         id="profile"
-        className="py-16 scroll-mt-24 border-b border-gray-100 dark:border-slate-800/60"
+        className="py-10 sm:py-14 scroll-mt-24 border-b border-border-soft/40 bg-surface-card"
       >
-        <Profile data={aboutData?.profile} />
+        <Profile />
       </section>
 
-      <section
-        id="founder"
-        className="py-16 scroll-mt-24 border-b border-gray-100 dark:border-slate-800/60 bg-emerald-50/10 dark:bg-slate-900/40"
-      >
-        <Founder data={aboutData?.founder} />
-      </section>
-
+      {/* 2. Guardian Message, Aim/Objectives & Location Feature */}
       <section
         id="vision"
-        className="py-16 scroll-mt-24 border-b border-gray-100 dark:border-slate-800/60"
+        className="py-12 sm:py-16 scroll-mt-24 border-b border-border-soft/40 bg-surface-subtle"
       >
-        <Vision data={aboutData?.vision} />
+        <Vision />
       </section>
 
-      <section
-        id="committee"
-        className="py-16 scroll-mt-24 border-b border-gray-100 dark:border-slate-800/60 bg-emerald-50/10 dark:bg-slate-900/40"
-      >
-        <Committee data={aboutData?.committee} />
-      </section>
-
+      {/* 3. Institutional & Campus Facilities */}
       <section
         id="features"
-        className="py-16 scroll-mt-24 border-b border-gray-100 dark:border-slate-800/60"
+        className="py-12 sm:py-16 scroll-mt-24 border-b border-border-soft/40 bg-surface-card"
       >
-        <Features data={aboutData?.features} />
+        <Features />
       </section>
 
+      {/* 4. Governing Body (পরিচালনা পর্ষদ) */}
       <section
-        id="roadmap"
-        className="py-16 scroll-mt-24 border-b border-gray-100 dark:border-slate-800/60 bg-emerald-50/10 dark:bg-slate-900/40"
+        id="committee"
+        className="py-12 sm:py-16 scroll-mt-24 border-b border-border-soft/40 bg-surface-subtle"
       >
-        <Roadmap data={aboutData?.roadmap} />
+        <Committee />
       </section>
 
-      <section
-        id="policies"
-        className="py-16 scroll-mt-24 border-b border-gray-100 dark:border-slate-800/60 bg-emerald-50/10 dark:bg-slate-900/40"
-      >
-        <Policies data={aboutData?.policies} />
-      </section>
-
-      {/* নতুন ৩টি সেকশন যুক্ত করা হলো */}
+      {/* 5. Live DB-Backed Faculty Section */}
       <section
         id="faculty"
-        className="py-16 scroll-mt-24 border-b border-gray-100 dark:border-slate-800/60"
+        className="py-12 sm:py-16 scroll-mt-24 border-b border-border-soft/40 bg-surface-card"
       >
-        <Faculty data={aboutData?.faculty} onLoaded={handleSectionLoaded} />
+        <Faculty initialTeachers={initialFaculty} />
       </section>
 
+      {/* 6. Live DB-Backed Staff Section */}
       <section
         id="staff"
-        className="py-16 scroll-mt-24 border-b border-gray-100 dark:border-slate-800/60 bg-emerald-50/10 dark:bg-slate-900/40"
+        className="py-12 sm:py-16 scroll-mt-24 bg-surface-subtle"
       >
-        <Staff data={aboutData?.staff} onLoaded={handleSectionLoaded} />
-      </section>
-
-      <section id="roster" className="py-16 scroll-mt-24">
-        <Roster data={aboutData?.roster} />
+        <Staff initialStaffs={initialStaffs} />
       </section>
     </div>
   );

@@ -1,87 +1,146 @@
-// components/about/Profile.jsx
-"use client";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  BookOpen,
+  Compass,
+  Quote,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import siteConfig from "@/config/siteConfig";
 
-import { useLanguage } from "@/context/LanguageContext";
+const ABOUT_SECTION_LINKS = [
+  { href: "#vision", labelBn: "অভিভাবকদের প্রতি" },
+  { href: "#features", labelBn: "সুবিধা ও বৈশিষ্ট্যসমূহ" },
+  { href: "#committee", labelBn: "পরিচালনা পর্ষদ" },
+  { href: "#faculty", labelBn: "শিক্ষকমণ্ডলী" },
+  { href: "#staff", labelBn: "কর্মকর্তা ও কর্মচারী" },
+];
 
-export default function Profile({ data }) {
-  const { t } = useLanguage();
-
-  const fallbackData = {
-    bismillahText: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • " + t("institution.name_ar"),
-    title: t("about.profile.title") + " — " + t("institution.name"),
-    subtitle: t("institution.tagline"),
-    description: `${t("about.profile.intro")} ${t("about.profile.history")} ${t("hero.desc")}`,
-    hadithQuote: t("hero.parent_callout"),
-    quickFactsTitle: "🌙 " + t("institution.name"),
-    facts: [
-      { label: t("institution.type_badge"), value: t("institution.type_badge") },
-      { label: t("institution.gender_branches"), value: t("institution.gender_branches") },
-      { label: t("institution.residence_types"), value: t("institution.residence_types") },
-      { label: t("contact.address_label"), value: t("institution.address") },
-      { label: t("contact.phone_label"), value: `${t("institution.phone_1")}, ${t("institution.phone_2")}` }
-    ]
-  };
-
-  const profile = data || fallbackData;
+export default function Profile() {
+  const { hero } = siteConfig.prospectus;
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      {/* হেডিং সেকশন */}
-      <div className="text-center mb-12">
-        {profile.bismillahText && (
-          <span className="text-amber-600 dark:text-amber-400 font-semibold tracking-wider uppercase text-sm block mb-2">
-            {profile.bismillahText}
-          </span>
-        )}
-        <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 dark:text-emerald-400 flex items-center justify-center gap-3">
-          <span className="hidden sm:inline text-amber-500">❖</span>
-          {profile.title}
-          <span className="hidden sm:inline text-amber-500">❖</span>
-        </h2>
-        <div className="w-24 h-1 bg-amber-500 mx-auto mt-4 rounded-full relative">
-          <div className="absolute -top-1 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-emerald-800 rotate-45 border border-amber-400"></div>
+    <div className="site-container">
+      {/* Top Institutional Hero Banner */}
+      <div className="relative overflow-hidden rounded-3xl bg-brand-gradient-dark text-white border border-border-soft/25 shadow-xl">
+        {/* Subtle decorative glow accents */}
+        <div className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-accent/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-gold-accent/15 blur-3xl" />
+
+        <div className="relative z-10 px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+          <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
+            {/* Bismillah */}
+            <p className="text-gold-accent font-semibold tracking-wide text-base sm:text-lg mb-4">
+              {hero.bismillahArabic}
+            </p>
+
+            {/* Logo + Ethos Pill */}
+            <div className="flex flex-col sm:flex-row items-center gap-4 mb-5">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white p-1 shadow-lg ring-2 ring-gold-accent/60 overflow-hidden shrink-0">
+                <Image
+                  src={siteConfig.assets.logo}
+                  alt={hero.nameEn}
+                  width={80}
+                  height={80}
+                  priority
+                  className="w-full h-full object-cover rounded-full"
+                />
+              </div>
+              <div className="text-center sm:text-left">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white leading-snug">
+                  {hero.nameBn}
+                </h1>
+                <p className="text-sm sm:text-base font-semibold text-accent-soft tracking-wide mt-0.5">
+                  {hero.nameEn}
+                </p>
+              </div>
+            </div>
+
+            {/* Motto Badge */}
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-gold-accent/40 text-amber-200 text-xs sm:text-sm font-bold tracking-wider uppercase mb-4">
+              <Sparkles className="w-4 h-4 text-gold-accent shrink-0" />
+              <span>{hero.motto}</span>
+            </div>
+
+            {/* Core Ethos */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/15 text-slate-100 text-xs sm:text-sm font-medium">
+              <ShieldCheck className="w-4 h-4 text-accent-soft shrink-0" />
+              <span>{hero.ethos}</span>
+            </div>
+
+            {/* Foundational Verse & Hadith */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 w-full mt-8 text-left">
+              <div className="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15 p-5 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-200 mb-2.5">
+                    <BookOpen className="w-4 h-4 text-gold-accent shrink-0" />
+                    <span>{hero.verse.labelBn}</span>
+                    <span className="text-white/50 font-normal">
+                      • {hero.verse.labelEn}
+                    </span>
+                  </div>
+                  <p className="text-base sm:text-lg font-bold text-white leading-relaxed">
+                    {hero.verse.text}
+                  </p>
+                </div>
+                <p className="text-xs sm:text-sm font-semibold text-accent-soft mt-3 pt-2.5 border-t border-white/10">
+                  — {hero.verse.reference}
+                </p>
+              </div>
+
+              <div className="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15 p-5 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-200 mb-2.5">
+                    <Quote className="w-4 h-4 text-gold-accent shrink-0" />
+                    <span>{hero.hadith.labelBn}</span>
+                    <span className="text-white/50 font-normal">
+                      • {hero.hadith.labelEn}
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm font-medium text-slate-100 leading-relaxed">
+                    {hero.hadith.text}
+                  </p>
+                </div>
+                <p className="text-xs font-semibold text-accent-soft mt-3 pt-2.5 border-t border-white/10">
+                  — {hero.hadith.reference}
+                </p>
+              </div>
+            </div>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-wrap items-center justify-center gap-3 mt-7">
+              <Link
+                href={siteConfig.admissionConfig.formRoute}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-white font-bold text-sm shadow-md transition-all"
+              >
+                <span>অনলাইন ভর্তি আবেদন</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/admission#fees"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition-all"
+              >
+                <Compass className="w-4 h-4 text-accent-soft" />
+                <span>বয়সসীমা ও একাডেমিক ফি</span>
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* মেইন কন্টেন্ট গ্রিড */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        {/* বাম পাশের টেক্সট কন্টেন্ট */}
-        <div className="lg:col-span-7 space-y-6">
-          <p className="text-lg font-medium text-emerald-950 dark:text-emerald-300 leading-relaxed">
-            {profile.subtitle}
-          </p>
-          <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-justify whitespace-pre-line">
-            {profile.description}
-          </p>
-          
-          {profile.hadithQuote && (
-            <div className="border-l-4 border-amber-500 bg-emerald-50/50 dark:bg-slate-800/50 p-4 rounded-r-xl">
-              <p className="italic text-emerald-900 dark:text-emerald-400 font-medium">
-                &ldquo;{profile.hadithQuote}&rdquo;
-              </p>
-            </div>
-          )}
-        </div>
-
-        {/* ডান পাশের স্টাইলিশ ইনফো কার্ড */}
-        <div className="lg:col-span-5">
-          <div className="bg-emerald-900 text-white dark:bg-slate-800 dark:border dark:border-emerald-800/40 p-8 rounded-2xl shadow-xl relative overflow-hidden">
-            <div className="absolute inset-0 opacity-5 pointer-events-none bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
-            
-            <h3 className="text-xl font-bold text-amber-400 border-b border-emerald-700 pb-3 mb-4 flex items-center gap-2">
-              {profile.quickFactsTitle}
-            </h3>
-            
-            <ul className="space-y-4 text-sm text-emerald-100 dark:text-gray-200">
-              {profile.facts?.map((fact, index) => (
-                <li key={index} className="flex justify-between gap-4 border-b border-emerald-800/60 pb-2 last:border-0 last:pb-0">
-                  <span className="font-medium shrink-0">{fact.label}:</span>
-                  <span className="text-amber-300 font-semibold text-right">{fact.value}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+      {/* Quick Section Jump Navigation */}
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+        {ABOUT_SECTION_LINKS.map((item) => (
+          <a
+            key={item.href}
+            href={item.href}
+            className="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-surface-card border border-border-soft text-primary dark:text-accent-soft hover:bg-primary hover:text-white hover:border-primary transition-colors shadow-2xs"
+          >
+            {item.labelBn}
+          </a>
+        ))}
       </div>
     </div>
   );

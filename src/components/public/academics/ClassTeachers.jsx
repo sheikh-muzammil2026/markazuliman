@@ -1,43 +1,89 @@
-// components/public/academics/ClassTeachers.jsx
 "use client";
 
-import { useLanguage } from "@/context/LanguageContext";
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { ArrowRight, Users } from "lucide-react";
+import TeacherCard from "@/components/common/TeacherCard";
+import PersonDetailsModal from "@/components/common/PersonDetailsModal";
 
-export default function ClassTeachers({ data }) {
-  const { t } = useLanguage();
+export default function ClassTeachers({ initialTeachers = [] }) {
+  const teachersList = useMemo(() => {
+    if (Array.isArray(initialTeachers?.data)) return initialTeachers.data;
+    if (Array.isArray(initialTeachers)) return initialTeachers;
+    return [];
+  }, [initialTeachers]);
 
-  const fallbackData = {
-    title: t("academics.teachers_list_title"),
-    subtitle: t("academics.teachers_list_desc"),
-    list: [
-      { id: 1, grade: t("departments.hifzul_quran.title"), teacher: t("departments.hifzul_quran.badge"), room: "101" },
-      { id: 2, grade: t("departments.play_to_five.title"), teacher: t("departments.play_to_five.badge"), room: "102" },
-      { id: 3, grade: t("departments.after_school_maktab.title"), teacher: t("batches.shift_badge"), room: "103" }
-    ]
+  const [selectedTeacher, setSelectedTeacher] = useState(null);
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const previewTeachers = teachersList.slice(0, 6);
+
+  const handleOpenDetails = (teacher) => {
+    setSelectedTeacher(teacher);
+    setModalOpen(true);
   };
 
-  const currentData = data || fallbackData;
-
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6">
-      <div className="text-center mb-12">
-        <h2 className="text-3xl font-bold text-emerald-900 dark:text-emerald-400 flex items-center justify-center gap-2">
-          <span className="text-amber-500">❖</span> {currentData.title} <span className="text-amber-500">❖</span>
+    <div className="site-container">
+      <div className="text-center mb-10 space-y-3">
+        <span className="badge-accent">
+          <Users className="w-3.5 h-3.5" />
+          <span>Academic Faculty Directory</span>
+        </span>
+        <h2 className="heading-primary dark:text-accent-soft">
+          আমাদের শিক্ষকমণ্ডলী
         </h2>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">{currentData.subtitle}</p>
+        <p className="text-sm text-text-muted max-w-2xl mx-auto">
+          বিদেশি বিশ্ববিদ্যালয় থেকে ডিগ্রিপ্রাপ্ত, অভিজ্ঞ ও আন্তরিক শিক্ষকমণ্ডলী যাঁরা পাঠদান ও নৈতিক পরিচর্যায় নিয়োজিত।
+        </p>
+        <div className="w-24 h-1 bg-accent mx-auto mt-3 rounded-full relative">
+          <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 bg-primary rotate-45 border border-border-soft" />
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {currentData.list?.map((item, index) => (
-          <div key={item.id || index} className="bg-white dark:bg-slate-800 border-l-4 border-emerald-700 p-5 rounded-r-xl shadow-sm">
-            <span className="text-xs font-bold text-amber-600 bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 rounded">
-              Room: {item.room}
-            </span>
-            <h4 className="text-base font-bold text-emerald-950 dark:text-emerald-300 mt-2">{item.grade}</h4>
-            <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">👤 {item.teacher}</p>
+      {previewTeachers.length === 0 ? (
+        <div className="max-w-2xl mx-auto text-center py-10 px-6 bg-surface-card rounded-2xl border border-dashed border-border-soft space-y-4">
+          <p className="text-sm text-text-muted font-medium">
+            শিক্ষকমণ্ডলীর পূর্ণাঙ্গ তালিকা দেখতে আমাদের ডেডিকেটেড শিক্ষক পেজ ভিজিট করুন।
+          </p>
+          <Link
+            href="/teachers"
+            className="btn-primary inline-flex text-xs sm:text-sm py-2.5 px-5"
+          >
+            <span>সকল শিক্ষক দেখুন</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      ) : (
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {previewTeachers.map((teacher, idx) => (
+              <TeacherCard
+                key={teacher._id || teacher.id || teacher.email || idx}
+                teacher={teacher}
+                onSelect={handleOpenDetails}
+              />
+            ))}
           </div>
-        ))}
-      </div>
+
+          <div className="mt-8 text-center">
+            <Link
+              href="/teachers"
+              className="btn-navy inline-flex text-xs sm:text-sm py-2.5 px-6"
+            >
+              <span>সকল শিক্ষকমণ্ডলী দেখুন</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </>
+      )}
+
+      <PersonDetailsModal
+        person={selectedTeacher}
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        type="teacher"
+      />
     </div>
   );
 }

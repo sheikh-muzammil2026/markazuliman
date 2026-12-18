@@ -2,8 +2,9 @@ import { betterAuth } from "better-auth";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 
+const dbName = process.env.MONGODB_DB_NAME || "aimhabiganj";
 const uri =
-  process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/markazuliman";
+  process.env.MONGODB_URI || `mongodb://127.0.0.1:27017/${dbName}`;
 
 const options = {
   serverSelectionTimeoutMS: 15000,
@@ -28,7 +29,6 @@ function isClientClosed(client) {
 function getMongoClient() {
   if (isClientClosed(global._betterAuthMongoClient)) {
     global._betterAuthMongoClient = new MongoClient(uri, options);
-    global._mongoClientPromise = global._betterAuthMongoClient.connect();
   }
   return global._betterAuthMongoClient;
 }
@@ -44,7 +44,7 @@ const clientProxy = new Proxy({}, {
 const dbProxy = new Proxy({}, {
   get(target, prop, receiver) {
     const client = getMongoClient();
-    const db = client.db("markazuliman");
+    const db = client.db(dbName);
     const val = Reflect.get(db, prop, receiver);
     return typeof val === "function" ? val.bind(db) : val;
   },
@@ -52,6 +52,51 @@ const dbProxy = new Proxy({}, {
 
 const isReplicaSet =
   uri.includes("replicaSet") || uri.includes("mongodb+srv");
+
+const trustedOriginsList = Array.from(
+  new Set(
+    [
+      "https://aimpurbachal.com",
+      "https://www.aimpurbachal.com",
+      "http://localhost:3000",
+      "http://127.0.0.1:3000",
+      process.env.BETTER_AUTH_URL,
+      process.env.NEXT_PUBLIC_BASE_URI,
+    ]
+      .map((u) => String(u || "").trim().replace(/\/+$/, ""))
+      .filter(Boolean),
+  ),
+);
+
+/**
+ * Deletes a Better Auth session document directly from MongoDB `session` collection
+ * so an invalidated session can never be re-used even if a stale cookie lingers.
+ */
+export async function invalidateSessionByToken(rawCookieValue) {
+  const val = String(rawCookieValue || "").trim();
+  if (!val) return 0;
+  const decoded = (() => {
+    try {
+      return decodeURIComponent(val);
+    } catch {
+      return val;
+    }
+  })();
+  const unsignedToken = decoded.split(".")[0];
+  const candidates = Array.from(new Set([val, decoded, unsignedToken].filter(Boolean)));
+  if (candidates.length === 0) return 0;
+
+  try {
+    const db = getMongoClient().db(dbName);
+    const res = await db
+      .collection("session")
+      .deleteMany({ token: { $in: candidates } });
+    return res?.deletedCount || 0;
+  } catch (err) {
+    console.error("MongoDB session invalidation warning:", err?.message || err);
+    return 0;
+  }
+}
 
 export const auth = betterAuth({
   database: mongodbAdapter(dbProxy, {
@@ -65,9 +110,17 @@ export const auth = betterAuth({
     process.env.BETTER_AUTH_URL ||
     process.env.NEXT_PUBLIC_BASE_URI ||
     "http://localhost:3000",
+  trustedOrigins: trustedOriginsList,
   emailAndPassword: {
     enabled: true,
     autoSignIn: false,
+    minPasswordLength: 4, // Allows 4-digit default Student ID initial passwords (e.g. 0401); user password-change enforces >= 6 chars
+  },
+  session: {
+    cookieCache: {
+      enabled: true,
+      maxAge: 5 * 60, // 5-minute signed cookie cache to avoid redundant MongoDB lookups per navigation
+    },
   },
   user: {
     additionalFields: {
@@ -86,6 +139,26 @@ export const auth = betterAuth({
         required: false,
       },
       isBanned: {
+        type: "boolean",
+        defaultValue: false,
+        required: false,
+      },
+      studentId: {
+        type: "string",
+        defaultValue: "",
+        required: false,
+      },
+      studentMongoId: {
+        type: "string",
+        defaultValue: "",
+        required: false,
+      },
+      linkedStudentIds: {
+        type: "string[]",
+        defaultValue: [],
+        required: false,
+      },
+      mustChangePassword: {
         type: "boolean",
         defaultValue: false,
         required: false,

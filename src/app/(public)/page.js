@@ -1,20 +1,36 @@
-import FeaturedSections from "@/components/public/home/featuredSection";
-import HeroSection from "@/components/public/home/hero";
-import ReviewSection from "@/components/public/home/reviews";
-import StatsSection from "@/components/public/home/statsSection";
-import WhyChooseUs from "@/components/public/home/whyChooseUs";
-import React from "react";
+import FeaturedSections from "@/components/home/featuredSection";
+import HeroSection from "@/components/home/hero";
+import WhyChooseUs from "@/components/home/whyChooseUs";
+import GallerySection from "@/components/home/GallerySection";
+import HomeCtaBanner from "@/components/home/ctaBanner";
+import Faculty from "@/components/home/Faculty";
+import { getPublicFaculty, getPublicGallery } from "@/lib/serverData";
 
-const page = () => {
+export default async function HomePage() {
+  const [facultyRes, galleryRes] = await Promise.all([
+    getPublicFaculty(),
+    getPublicGallery(),
+  ]);
+
+  const initialFaculty = Array.isArray(facultyRes?.data)
+    ? facultyRes.data
+    : Array.isArray(facultyRes)
+      ? facultyRes
+      : [];
+
+  const initialGallery = {
+    photos: Array.isArray(galleryRes?.photos) ? galleryRes.photos : [],
+    videos: Array.isArray(galleryRes?.videos) ? galleryRes.videos : [],
+  };
+
   return (
     <div>
       <HeroSection />
       <WhyChooseUs />
       <FeaturedSections />
-      <StatsSection />
-      <ReviewSection />
+      <Faculty initialTeachers={initialFaculty} />
+      <GallerySection initialGallery={initialGallery} />
+      <HomeCtaBanner />
     </div>
   );
-};
-
-export default page;
+}
