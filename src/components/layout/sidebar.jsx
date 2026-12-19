@@ -23,6 +23,7 @@ import {
   Frame,
   ClipboardList,
   CreditCard,
+  FileText,
 } from "lucide-react";
 import { IoNotificationsCircle } from "react-icons/io5";
 import LinkPendingHint from "@/components/common/LinkPendingHint";
@@ -79,9 +80,11 @@ export default function Sidebar({ initialUser = null }) {
   const isPending = sessionPending && !liveUser;
 
   useEffect(() => {
+    const authSyncChannel = siteConfig.storageKeys.authSyncChannel;
+    const authSyncTimestampKey = siteConfig.storageKeys.authSyncTimestampKey;
     let channel;
     try {
-      channel = new BroadcastChannel("aim-auth-sync");
+      channel = new BroadcastChannel(authSyncChannel);
       channel.onmessage = (event) => {
         if (
           event.data?.type === "PERMISSIONS_UPDATED" ||
@@ -96,17 +99,20 @@ export default function Sidebar({ initialUser = null }) {
       if (typeof refetch === "function") refetch();
     };
     const handleStorageSync = (event) => {
-      if (event.key === "aim-auth-sync" && typeof refetch === "function") {
+      if (
+        (event.key === authSyncChannel || event.key === authSyncTimestampKey) &&
+        typeof refetch === "function"
+      ) {
         refetch();
       }
     };
 
-    window.addEventListener("aim-auth-sync", handleCustomSync);
+    window.addEventListener(authSyncChannel, handleCustomSync);
     window.addEventListener("storage", handleStorageSync);
 
     return () => {
       if (channel) channel.close();
-      window.removeEventListener("aim-auth-sync", handleCustomSync);
+      window.removeEventListener(authSyncChannel, handleCustomSync);
       window.removeEventListener("storage", handleStorageSync);
     };
   }, [refetch]);
@@ -331,6 +337,10 @@ export default function Sidebar({ initialUser = null }) {
           href: "/dashboard/admin/teachers-management/attendance",
         },
         {
+          title: "ছুটির আবেদন ব্যবস্থাপনা",
+          href: "/dashboard/admin/teachers-management/leave-applications",
+        },
+        {
           title: "শ্রেণি শিক্ষক নির্ধারণ",
           href: "/dashboard/admin/teachers-management/class-teachers",
         },
@@ -419,6 +429,14 @@ export default function Sidebar({ initialUser = null }) {
       icon: <CreditCard className="w-4 h-4" />,
       lucideIcon: <CreditCard className="w-5 h-5" />,
       href: "/dashboard/teacher/id-card",
+      roles: ["teacher"],
+    },
+    {
+      id: "teacher-leave-application",
+      title: "ছুটির আবেদন",
+      icon: <FileText className="w-4 h-4" />,
+      lucideIcon: <FileText className="w-5 h-5" />,
+      href: "/dashboard/teacher/leave-application",
       roles: ["teacher"],
     },
     {
@@ -519,7 +537,9 @@ export default function Sidebar({ initialUser = null }) {
     }
     // Admin already has full Notice Board and Teacher ID Card Generator
     if (
-      (item.id === "teacher-class-notices" || item.id === "teacher-id-card") &&
+      (item.id === "teacher-class-notices" ||
+        item.id === "teacher-id-card" ||
+        item.id === "teacher-leave-application") &&
       (userRole === "admin" || isSuper)
     ) {
       return false;

@@ -16,44 +16,16 @@ export default function HeroSection() {
   const isArabic = language === "ar";
   const canvasRef = useRef(null);
 
-  const heroSlides = [
-    {
-      src: "/slide-1.jpeg",
-      titleBn: "প্লে থেকে ৫ম শ্রেণি (কিতাব বিভাগ)",
-      titleAr: "من التمهيدي إلى الصف الخامس (قسم الكتاب)",
-      titleEn: "Play to Class 5 (Kitab & Kindergarten)",
-      subBn: "ইসলামী ও জেনারেল উভয় শিক্ষার সমন্বয়",
-      subAr: "توازن بين التعليم الشرعي والأكاديمي",
-      subEn: "Integrated Islamic & Modern Curriculum",
-    },
-    {
-      src: "/slide-2.jpeg",
-      titleBn: "প্রি-হিফজ ও হিফজুল কুরআন",
-      titleAr: "ما قبل التحفيظ وتحفيظ القرآن الكريم",
-      titleEn: "Pre-Hifz & Hifzul Quran",
-      subBn: "২য় শ্রেণিতে কুরআন খতম, ৫ম শ্রেণিতে হাফেজ",
-      subAr: "ختم القرآن في الصف الثاني والحفظ في الخامس",
-      subEn: "Quran Completion by Class 2, Hifz by Class 5",
-    },
-    {
-      src: "/slide-3.jpeg",
-      titleBn: "আফটার স্কুল মাকতাব",
-      titleAr: "المكتب بعد المدرسة",
-      titleEn: "After-School Maktab",
-      subBn: "স্কুল শিক্ষার্থীদের জন্য দৈনিক ১ ঘণ্টা (৫টি ব্যাচ)",
-      subAr: "ساعة يومياً لطلاب المدارس (٥ مجموعات)",
-      subEn: "Daily 1-Hour Program in 5 Flexible Batches",
-    },
-    {
-      src: "/slide-4.jpeg",
-      titleBn: "পৃথক বালক ও বালিকা শাখা",
-      titleAr: "فروع منفصلة للبنين والبنات",
-      titleEn: "Separate Boys' & Girls' Branches",
-      subBn: "আবাসিক, অনাবাসিক ও ডে-কেয়ার ব্যবস্থা",
-      subAr: "سكن داخلي وخارجي ورعاية نهارية",
-      subEn: "Residential, Non-Residential & Day-Care",
-    },
-  ];
+  const heroSlides = (siteConfig.heroSlides || []).map((slide) => ({
+    src: slide.image || slide.src,
+    titleBn: slide.titleBn,
+    titleAr: slide.titleAr,
+    titleEn: slide.titleEn,
+    subBn: slide.subtitleBn || slide.subBn,
+    subAr: slide.subtitleAr || slide.subAr,
+    subEn: slide.subtitleEn || slide.subEn,
+  }));
+
   const [currentSlide, setCurrentSlide] = useState(0);
 
   const getSlideTitle = (slide) =>
@@ -415,7 +387,7 @@ export default function HeroSection() {
             className="mb-3 text-sm sm:text-base font-bold tracking-[0.26em] text-sky-200"
             style={{ textShadow: "0 4px 16px rgba(0, 0, 0, 0.9)" }}
           >
-            بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم
+            {siteConfig.prospectus.hero.bismillahArabic}
           </p>
 
           {/* LARGER, HIGH-CONTRAST Institution Title */}

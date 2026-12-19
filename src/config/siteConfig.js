@@ -15,6 +15,8 @@
  */
 
 export const siteConfig = {
+  dbName: process.env.MONGODB_DB_NAME || "markazulimandhaka",
+
   // ---------------------------------------------------------------------------
   // 1. INSTITUTION IDENTITY (Multilingual: Bengali, English, Arabic)
   // ---------------------------------------------------------------------------
@@ -68,13 +70,40 @@ export const siteConfig = {
   academicSession: {
     currentBn: "২০২৬",
     currentEn: "2026",
+    currentAr: "٢٠٢٦",
     upcomingBn: "২০২৭",
     upcomingEn: "2027",
+    upcomingAr: "٢٠٢٧",
+  },
+
+  idPrefixes: {
+    staff: "ID NO-MID ST-",
+    teacher: "MID-T-",
+    certificateRefExample: "MID/2026/COM-001",
   },
 
   // ---------------------------------------------------------------------------
-  // 2. SEO & METADATA CONFIGURATION
+  // 2. SEO, AUTH & STORAGE CONFIGURATION
   // ---------------------------------------------------------------------------
+  auth: {
+    trustedOrigins: [
+      "http://localhost:3000",
+      "http://127.0.0.1:3000",
+      "https://markazulimandhaka.com",
+      "https://www.markazulimandhaka.com",
+      "https://markazulimandhaka.vercel.app",
+    ],
+  },
+
+  storageKeys: {
+    authSyncChannel: "madrasah-auth-sync",
+    authSyncTimestampKey: "madrasah-auth-sync-timestamp",
+    chunkReloadKey: "madrasah_chunk_reload_ts",
+    globalChunkReloadKey: "madrasah_global_chunk_reload_ts",
+    lifecycleReloadKey: "madrasah_lifecycle_reload_ts",
+    actionSkewReloadKey: "madrasah_action_skew_reload_ts",
+  },
+
   seo: {
     siteUrl:
       process.env.NEXT_PUBLIC_SITE_URL || "https://markazulimandhaka.com", // TODO: Confirm domain
@@ -110,9 +139,11 @@ export const siteConfig = {
     appleTouchIcon: "/apple-touch-icon.png",
     manifest: "/site.webmanifest",
     banner: "/banner.png",
+    bannerJpeg: "/banner.jpeg",
     bannerRoutine: "/banner_routine.png",
     bannerWithLogo: "/bannerWithLogo.jpeg",
     principalSignature: "/principal-signature.png",
+    certificateSignature: "/principal-signature-certificate.jpeg",
     controllerSignature: "/controller-signature.png",
     controllerSignatureAlt: "/controller-signature-alt.png",
     sealImage: "/logo.png",
@@ -130,29 +161,29 @@ export const siteConfig = {
     {
       image: "/slider/slide1.jpg",
       titleBn: "একটি বহুমুখী দ্বীনি শিক্ষা কেন্দ্র",
-      titleEn: "One Institute Provides Path of the Here and Hereafter",
       titleAr: "مركز تعليمي ديني متعدد التخصصات",
+      titleEn: "One Institute Provides Path of the Here and Hereafter",
       subtitleBn: "ইসলামী জ্ঞানের আলোয় আলোকিত হোক প্রতিটি জীবন",
-      subtitleEn: "Illuminating Every Life with the Light of Islamic Knowledge",
       subtitleAr: "لتنير كل حياة بنور العلم الإسلامي",
+      subtitleEn: "Illuminating Every Life with the Light of Islamic Knowledge",
     },
     {
       image: "/slider/slide2.jpg",
       titleBn: "আবাসিক, অনাবাসিক ও ডে-কেয়ার",
-      titleEn: "Residential, Non-Residential & Day-Care Facilities",
       titleAr: "سكن داخلي وخارجي ورعاية نهارية",
+      titleEn: "Residential, Non-Residential & Day-Care Facilities",
       subtitleBn: "পৃথক বালক ও বালিকা শাখায় সুশৃঙ্খল পাঠদান",
-      subtitleEn: "Dedicated Separate Branches for Boys and Girls",
       subtitleAr: "فروع منفصلة للبنين والبنات",
+      subtitleEn: "Dedicated Separate Branches for Boys and Girls",
     },
     {
       image: "/slider/slide3.jpg",
       titleBn: "পঞ্চম শ্রেণির মধ্যে হিফজ সম্পন্ন করার প্রয়াস",
-      titleEn: "Integrated Kitab, Pre-Hifz & Hifzul Quran Programs",
       titleAr: "تكامل بين التعليم الأكاديمي وتحفيظ القرآن الكريم",
+      titleEn: "Integrated Kitab, Pre-Hifz & Hifzul Quran Programs",
       subtitleBn: "দ্বিতীয় শ্রেণির মধ্যে পূর্ণ কুরআন খতম ও পঞ্চম শ্রেণির মধ্যে হাফেজ",
-      subtitleEn: "Play to Class 5 (Kitab), Pre-Hifz, Hifz & After-School Maktab",
       subtitleAr: "من التمهيدي حتى الصف الخامس مع برامج التحفيظ والمكتب",
+      subtitleEn: "Play to Class 5 (Kitab), Pre-Hifz, Hifz & After-School Maktab",
     },
   ],
 
@@ -175,12 +206,16 @@ export const siteConfig = {
     email: "", // TODO: Provide official email
     website: "https://markazulimandhaka.com", // TODO: Confirm domain
     domain: "markazulimandhaka.com",
+    portalEmailDomain:
+      process.env.NEXT_PUBLIC_PORTAL_EMAIL_DOMAIN ||
+      "portal.markazulimandhaka.local",
   },
 
   address: {
     bn: "বাড়ি# ৪৮৪, রোড# ১২, পশ্চিম নাখালপাড়া, তেজগাঁও, ঢাকা-১২১৫।",
     prospectusBn: "বাড়ি# ৪৮৪, রোড# ১২, পশ্চিম নাখালপাড়া, তেজগাঁও, ঢাকা।",
-    maktabBranchBn: "২৭১/ সি (৯নং ও ১০নং গলির সামনে), পশ্চিম নাখালপাড়া, তেজগাঁও, ঢাকা।",
+    maktabBranchBn:
+      "২৭১/ সি (৯নং ও ১০নং গলির সামনে), পশ্চিম নাখালপাড়া, তেজগাঁও, ঢাকা।",
     en: "House #484, Lane #12, West Nakhalpara, Tejgaon, Dhaka-1215.",
     ar: "منزل ٤٨٤، طريق ١٢، ناخالبارا الغربية، تيجغاون، دكا-١٢١٥.",
     shortBn: "পশ্চিম নাখালপাড়া, তেজগাঁও, ঢাকা",
@@ -196,9 +231,9 @@ export const siteConfig = {
   },
 
   campus: {
-    latitude: parseFloat(process.env.NEXT_PUBLIC_MADRASA_LAT || "23.7662"), // TODO: Verify exact GPS lat
-    longitude: parseFloat(process.env.NEXT_PUBLIC_MADRASA_LNG || "90.3982"), // TODO: Verify exact GPS lng
-    radiusMeters: parseFloat(process.env.NEXT_PUBLIC_MADRASA_RADIUS || "200"),
+    latitude: 23.7662, // TODO: Verify exact GPS lat
+    longitude: 90.3982, // TODO: Verify exact GPS lng
+    radiusMeters: 200,
     maxAllowedAccuracyMeters: 500,
     accuracyToleranceMeters: 50,
     nameBn: "মারকাযুল ঈমান ঢাকা ক্যাম্পাস",
@@ -248,9 +283,32 @@ export const siteConfig = {
     bankName: "", // TODO: Provide bank name
     branchName: "", // TODO: Provide branch name
     bankFull: "",
-    mobileBankingLabel: "", // TODO: e.g., bKash / Nagad
+    mobileBankingLabel: "", // TODO: e.g., bKash Merchant / Nagad Personal
+    mobileBankingShortLabel: "bKash / Nagad",
     mobileBankingNumber: "",
     mobileBankingNumberBn: "",
+  },
+
+  // ---------------------------------------------------------------------------
+  // 5C. INTERNAL FINANCE & BANK FUND ACCOUNTS (Admin Accounting Module)
+  // ---------------------------------------------------------------------------
+  finance: {
+    openingDate: "2026-10-01",
+    openingMonth: "2026-10",
+    defaultAccountNumber: "", // TODO: Provide default bank account number
+    reportYearsBn: ["২০২৫", "২০২৬", "২০২৭", "২০২৮"],
+    funds: [
+      {
+        fundKey: "general_fund",
+        accountNumber: "", // TODO: Provide account number
+        name: "Markazul Iman Dhaka",
+        nameBn: "জেনারেল ব্যাংক হিসাব",
+        openingBalance: 0,
+        isDefault: true,
+        headKeywords: ["জেনারেল"],
+      },
+      // TODO: Add Future, Donation, Zakat, or Yeatim fund accounts if applicable
+    ],
   },
 
   developer: {
@@ -340,6 +398,107 @@ export const siteConfig = {
   },
 
   // ---------------------------------------------------------------------------
+  // 7B. HOME PAGE CONTENT (Highlights, Department Wings, CTA Banner)
+  // ---------------------------------------------------------------------------
+  home: {
+    departmentsSummaryBn:
+      "কুরআন, হাদিস, ফিকহ ও আধুনিক শিক্ষার সমন্বয়ে পরিচালিত আবাসিক, অনাবাসিক ও ডে-কেয়ার সুবিধাসম্পন্ন ৬টি সুসংগঠিত বিভাগ।",
+    departmentGroups: {
+      hifz: {
+        titleBn: "কুরআন ও হিফজ বিভাগসমূহ",
+        subtitleEn: "Pre-Hifz, Hifzul Quran, Revision & After-School Hifz",
+      },
+      academic: {
+        titleBn: "কিতাব, আফটার স্কুল মাকতাব ও বিশেষ কোর্স",
+        subtitleEn:
+          "Play–Class 5 (Kitab & Kindergarten), After-School Maktab & Seasonal Courses",
+      },
+    },
+    highlights: [
+      {
+        iconName: "GraduationCap",
+        tag: "সমন্বিত সিলেবাস",
+        title: "ইসলামী ও জেনারেল শিক্ষার সমন্বয়",
+        description:
+          "ইসলামী ও জেনারেল উভয় শিক্ষায়ই সমন্বিত আধুনিক সিলেবাসে পাঠদান।",
+      },
+      {
+        iconName: "Languages",
+        tag: "ভাষা দক্ষতা",
+        title: "Arabic ও English Spoken আবশ্যক",
+        description:
+          "Arabic ও English Spoken আবশ্যক এবং তিন ভাষার হাতের লেখার আলাদা ক্লাসের ব্যবস্থা।",
+      },
+      {
+        iconName: "BookMarked",
+        tag: "হিফজ লক্ষ্য",
+        title: "৫ম শ্রেণির মধ্যে হিফজ সম্পন্ন করার প্রয়াস",
+        description:
+          "দ্বিতীয় শ্রেণির মধ্যে পূর্ণ কুরআন মাজীদ খতম এবং পঞ্চম শ্রেণির মধ্যে হিফজ শেষ করার লক্ষ্য।",
+      },
+      {
+        iconName: "ShieldCheck",
+        tag: "পৃথক শাখা",
+        title: "পৃথক বালক ও বালিকা শাখা",
+        description:
+          "নিরাপদ, শিক্ষাবান্ধব, উন্মুক্ত ও পরিচ্ছন্ন পরিবেশে পৃথক বালক ও বালিকা শাখা।",
+      },
+      {
+        iconName: "HeartHandshake",
+        tag: "আদব ও আখলাক",
+        title: "ভালোবাসা ও যত্নে আনন্দময় পাঠদান",
+        description:
+          "কঠোরতা নয়—ভালোবাসা, যত্ন ও আনন্দময় পরিবেশে আদব, আখলাক ও শিষ্টাচারের আমলী শিক্ষাদান।",
+      },
+      {
+        iconName: "PenTool",
+        tag: "নিয়মিত মূল্যায়ন",
+        title: "C.W., H.W. ও সেমিস্টার ভিত্তিক শীট",
+        description:
+          "ডায়েরি লিখন সহ সেমিস্টার ভিত্তিক শীট, সিলেবাস ও সাজেশন প্রদান।",
+      },
+    ],
+    cta: {
+      badgeBn: "ভর্তি চলছে • আবাসিক, অনাবাসিক ও ডে-কেয়ার",
+      titleBn:
+        "দ্বীনি ও আধুনিক শিক্ষার সমন্বয়ে আপনার সন্তানের উজ্জ্বল ভবিষ্যৎ গড়ুন",
+      descriptionBn:
+        "শিশু থেকে ৫ম শ্রেণি (কিতাব ও কিন্ডারগার্টেন), প্রি-হিফজ, হিফজ ও ব্যাচভিত্তিক আফটার স্কুল মাকতাবে ভর্তি সংক্রান্ত বিস্তারিত তথ্য ও অনলাইন আবেদন।",
+    },
+  },
+
+  // ---------------------------------------------------------------------------
+  // 7C. HOSTEL / RESIDENTIAL PAGE CONFIGURATION
+  // ---------------------------------------------------------------------------
+  hostel: {
+    visitingHoursBn: "সাক্ষাতের সময়: নির্ধারিত সময় অনুযায়ী", // TODO: Update exact visiting hours
+    mealFeeBannerBn: "আবাসিক খাবার বাবদ: অফিস থেকে জেনে নিন", // TODO: Update exact monthly meal fee
+    highlights: [
+      {
+        iconName: "ShieldCheck",
+        titleBn: "নিরাপদ ও পরিচ্ছন্ন পরিবেশ",
+        badgeBn: "পৃথক শাখা",
+        descriptionBn:
+          "নিরাপদ, শিক্ষাবান্ধব, উন্মুক্ত ও পরিচ্ছন্ন পরিবেশে পৃথক বালক ও বালিকা শাখায় আবাসন ব্যবস্থা।",
+      },
+      {
+        iconName: "MapPin",
+        titleBn: "সহজ যোগাযোগ ও অবস্থান",
+        badgeBn: "পশ্চিম নাখালপাড়া, ঢাকা",
+        descriptionBn:
+          "তেজগাঁও পশ্চিম নাখালপাড়ায় অবস্থিত নিরিবিলি ও স্বাস্থ্যকর ক্যাম্পাস।",
+      },
+      {
+        iconName: "HeartHandshake",
+        titleBn: "নিবিড় তত্ত্বাবধান ও আদব শিক্ষা",
+        badgeBn: "আবাসিক কেয়ার",
+        descriptionBn:
+          "ভালোবাসা, যত্ন ও আনন্দময় পরিবেশে আদব, আখলাক ও শিষ্টাচারের আমলী শিক্ষাদান।",
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------------------
   // 8. PDF THEME BRIDGE (For @react-pdf/renderer documents which cannot read CSS vars)
   // Keep in sync with `src/app/globals.css` `:root` palette when rebranding.
   // ---------------------------------------------------------------------------
@@ -405,8 +564,8 @@ export const siteConfig = {
 siteConfig.prospectus = {
   hero: {
     bismillahArabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-    nameBn: "মারকাযুল ঈমান ঢাকা",
-    nameEn: "Markazul Iman Dhaka",
+    nameBn: siteConfig.name.headerBn,
+    nameEn: siteConfig.name.headerEn,
     motto: "One Institute Provides path of the here and hereafter",
     ethos: "ইসলামী জ্ঞানের আলোয় আলোকিত হোক প্রতিটি জীবন।",
     verse: {
@@ -637,8 +796,7 @@ siteConfig.prospectus = {
   governingBody: {
     titleBn: "পরিচালনা পর্ষদ",
     subtitleEn: "Governing Body & Institutional Leadership",
-    subtitleBn:
-      "মারকাযুল ঈমান ঢাকার নীতি-নির্ধারণ ও সুশৃঙ্খল পরিচালনায় নিয়োজিত দায়িত্বশীলবৃন্দ",
+    subtitleBn: `${siteConfig.name.headerBn}-এর নীতি-নির্ধারণ ও সুশৃঙ্খল পরিচালনায় নিয়োজিত দায়িত্বশীলবৃন্দ`,
     members: siteConfig.governingBody,
   },
 
@@ -714,9 +872,11 @@ siteConfig.prospectus = {
       websiteLabel: `www.${siteConfig.contacts.domain}`,
       websiteUrl: siteConfig.contacts.website,
       email: siteConfig.contacts.email,
-      facebookLabel: siteConfig.socials.facebookLabel || "Markazul Iman Dhaka",
+      facebookLabel:
+        siteConfig.socials.facebookLabel || siteConfig.socials.facebookHandle,
       facebookUrl: siteConfig.socials.facebook,
-      youtubeLabel: siteConfig.socials.youtubeLabel || "Markazul Iman Dhaka",
+      youtubeLabel:
+        siteConfig.socials.youtubeLabel || siteConfig.socials.youtubeHandle,
       youtubeUrl: siteConfig.socials.youtube,
     },
   },
