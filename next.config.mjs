@@ -23,14 +23,6 @@ const nextConfig = {
 
   output: "standalone",
   serverExternalPackages: ["@react-pdf/renderer"],
-  async rewrites() {
-    return [
-      {
-        source: "/shaldaMJ.ttf",
-        destination: "/ShaldaMJ.ttf",
-      },
-    ];
-  },
   async headers() {
     return [
       {

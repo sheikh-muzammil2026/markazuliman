@@ -26,8 +26,16 @@ export default function FatwaPage({ initialData = {} }) {
       const json = await askFatwaAction(queryText);
 
       if (!json?.ok || !json?.success) {
+        const rawErr =
+          typeof json?.error === "string"
+            ? json.error
+            : typeof json?.error?.message === "string"
+              ? json.error.message
+              : typeof json?.message === "string"
+                ? json.message
+                : "";
         setError(
-          json?.error ||
+          rawErr ||
             "ফতোয়া অনুসন্ধানে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
         );
       } else {

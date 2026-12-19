@@ -89,6 +89,7 @@ export const siteConfig = {
     trustedOrigins: [
       "http://localhost:3000",
       "http://127.0.0.1:3000",
+      "https://markazuliman-ol8d.vercel.app",
       "https://markazulimandhaka.com",
       "https://www.markazulimandhaka.com",
       "https://markazulimandhaka.vercel.app",
@@ -109,7 +110,7 @@ export const siteConfig = {
       process.env.NEXT_PUBLIC_SITE_URL || "https://markazulimandhaka.com", // TODO: Confirm domain
     defaultTitle: "Markazul Iman Dhaka | মারকাযুল ঈমান ঢাকা",
     titleTemplate: "%s | Markazul Iman Dhaka",
-    ogImage: "/og-image.png",
+    ogImage: "/bannerWithLogo.jpeg",
     ogImageWidth: 1200,
     ogImageHeight: 630,
     ogImageAlt: "Markazul Iman Dhaka Banner",
@@ -146,7 +147,7 @@ export const siteConfig = {
     certificateSignature: "/principal-signature-certificate.jpeg",
     controllerSignature: "/controller-signature.png",
     controllerSignatureAlt: "/controller-signature-alt.png",
-    sealImage: "/logo.png",
+    sealImage: "/logo.jpeg",
     defaultAvatar: "/default-avatar.png",
     loginBackground: "/loginBackground.png",
     registerBackground: "/bg-register.png",
@@ -159,7 +160,7 @@ export const siteConfig = {
 
   heroSlides: [
     {
-      image: "/slider/slide1.jpg",
+      image: "/slide-1.jpeg",
       titleBn: "একটি বহুমুখী দ্বীনি শিক্ষা কেন্দ্র",
       titleAr: "مركز تعليمي ديني متعدد التخصصات",
       titleEn: "One Institute Provides Path of the Here and Hereafter",
@@ -168,7 +169,7 @@ export const siteConfig = {
       subtitleEn: "Illuminating Every Life with the Light of Islamic Knowledge",
     },
     {
-      image: "/slider/slide2.jpg",
+      image: "/slide-2.jpeg",
       titleBn: "আবাসিক, অনাবাসিক ও ডে-কেয়ার",
       titleAr: "سكن داخلي وخارجي ورعاية نهارية",
       titleEn: "Residential, Non-Residential & Day-Care Facilities",
@@ -177,13 +178,22 @@ export const siteConfig = {
       subtitleEn: "Dedicated Separate Branches for Boys and Girls",
     },
     {
-      image: "/slider/slide3.jpg",
+      image: "/slide-3.jpeg",
       titleBn: "পঞ্চম শ্রেণির মধ্যে হিফজ সম্পন্ন করার প্রয়াস",
       titleAr: "تكامل بين التعليم الأكاديمي وتحفيظ القرآن الكريم",
       titleEn: "Integrated Kitab, Pre-Hifz & Hifzul Quran Programs",
       subtitleBn: "দ্বিতীয় শ্রেণির মধ্যে পূর্ণ কুরআন খতম ও পঞ্চম শ্রেণির মধ্যে হাফেজ",
       subtitleAr: "من التمهيدي حتى الصف الخامس مع برامج التحفيظ والمكتب",
       subtitleEn: "Play to Class 5 (Kitab), Pre-Hifz, Hifz & After-School Maktab",
+    },
+    {
+      image: "/slide-4.jpeg",
+      titleBn: "পৃথক বালক ও বালিকা শাখা",
+      titleAr: "فروع منفصلة للبنين والبنات",
+      titleEn: "Separate Branches for Boys & Girls",
+      subtitleBn: "নিরাপদ, শিক্ষাবান্ধব, উন্মুক্ত ও পরিচ্ছন্ন পরিবেশে পৃথক বালক ও বালিকা শাখা।",
+      subtitleAr: "فروع منفصلة للبنين والبنات في بيئة آمنة ونظيفة ومشجعة على التعليم",
+      subtitleEn: "Separate boys' and girls' branches in a safe, clean, and learning-friendly environment.",
     },
   ],
 

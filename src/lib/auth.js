@@ -59,6 +59,13 @@ const envTrustedOrigins = String(process.env.BETTER_AUTH_TRUSTED_ORIGINS || "")
   .map((u) => u.trim())
   .filter(Boolean);
 
+const vercelOrigin = process.env.VERCEL_URL
+  ? `https://${String(process.env.VERCEL_URL).replace(/^https?:\/\//i, "").trim()}`
+  : null;
+const vercelProdOrigin = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${String(process.env.VERCEL_PROJECT_PRODUCTION_URL).replace(/^https?:\/\//i, "").trim()}`
+  : null;
+
 const trustedOriginsList = Array.from(
   new Set(
     [
@@ -68,6 +75,8 @@ const trustedOriginsList = Array.from(
       ...envTrustedOrigins,
       "http://localhost:3000",
       "http://127.0.0.1:3000",
+      vercelOrigin,
+      vercelProdOrigin,
       process.env.BETTER_AUTH_URL,
       process.env.NEXT_PUBLIC_SITE_URL,
     ]

@@ -3,6 +3,45 @@ import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 
 /**
+ * Safely extracts a human-readable string error message from any API or platform payload
+ * (e.g., Vercel's `{ error: { code, message } }`), guaranteeing a string so React never
+ * throws Minified React Error #31 when rendering an error state or toast.
+ */
+export function extractErrorMessage(payload, fallback = "Request failed") {
+  if (typeof payload === "string" && payload.trim()) {
+    return payload.trim();
+  }
+  if (!payload || typeof payload !== "object") {
+    return fallback;
+  }
+
+  const candidates = [
+    payload.message,
+    payload.message?.message,
+    payload.error,
+    payload.error?.message,
+    payload.data?.message,
+    payload.data?.error,
+    payload.data?.error?.message,
+  ];
+
+  for (const candidate of candidates) {
+    if (typeof candidate === "string" && candidate.trim()) {
+      return candidate.trim();
+    }
+  }
+
+  if (typeof payload.error?.code === "string" && payload.error.code.trim()) {
+    return `${fallback} (${payload.error.code.trim()})`;
+  }
+  if (typeof payload.code === "string" && payload.code.trim()) {
+    return `${fallback} (${payload.code.trim()})`;
+  }
+
+  return fallback;
+}
+
+/**
  * Resolves the Express backend base URL on the server.
  * Eliminates inconsistent localhost:5000 vs 8000 fallbacks across pages.
  */
@@ -197,13 +236,14 @@ export async function expressGet(
         data: null,
       };
     }
+    const safeMessage = extractErrorMessage(
+      result.data,
+      `Request failed (${result.status})`,
+    );
     return {
       success: false,
       status: result.status,
-      message:
-        result.data?.message ||
-        result.data?.error ||
-        `Request failed (${result.status})`,
+      message: safeMessage,
       data: null,
     };
   }
@@ -251,12 +291,17 @@ export async function expressMutate(
 
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
+      const safeMessage = extractErrorMessage(
+        data,
+        `Request failed (${res.status})`,
+      );
+      const safeData = data && typeof data === "object" ? data : {};
       return {
+        ...safeData,
         success: false,
         status: res.status,
-        message:
-          data?.message || data?.error || `Request failed (${res.status})`,
-        ...data,
+        message: safeMessage,
+        ...(safeData.error !== undefined ? { error: safeMessage } : {}),
       };
     }
     return {

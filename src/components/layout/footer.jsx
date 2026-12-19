@@ -140,33 +140,39 @@ export default function Footer() {
 
             {/* সোশ্যাল মিডিয়া ও ওয়েবসাইট আইকন লিংক */}
             <div className="flex items-center gap-3 pt-1">
-              <a
-                href={siteConfig.socials.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-lg bg-white/10 border border-border-soft/40 text-border-soft hover:bg-accent hover:text-white hover:border-accent flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5 shadow-sm text-lg cursor-pointer"
-                title="Facebook"
-              >
-                <RiFacebookCircleFill />
-              </a>
-              <a
-                href={siteConfig.socials.youtube}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-lg bg-white/10 border border-border-soft/40 text-border-soft hover:bg-accent hover:text-white hover:border-accent flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5 shadow-sm text-base cursor-pointer"
-                title="YouTube"
-              >
-                <BsYoutube />
-              </a>
-              <a
-                href={siteConfig.contacts.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-lg bg-white/10 border border-border-soft/40 text-border-soft hover:bg-accent hover:text-white hover:border-accent flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5 shadow-sm text-lg cursor-pointer"
-                title="Website"
-              >
-                <RiGlobalFill />
-              </a>
+              {siteConfig.socials.facebook && (
+                <a
+                  href={siteConfig.socials.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 rounded-lg bg-white/10 border border-border-soft/40 text-border-soft hover:bg-accent hover:text-white hover:border-accent flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5 shadow-sm text-lg cursor-pointer"
+                  title="Facebook"
+                >
+                  <RiFacebookCircleFill />
+                </a>
+              )}
+              {siteConfig.socials.youtube && (
+                <a
+                  href={siteConfig.socials.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 rounded-lg bg-white/10 border border-border-soft/40 text-border-soft hover:bg-accent hover:text-white hover:border-accent flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5 shadow-sm text-base cursor-pointer"
+                  title="YouTube"
+                >
+                  <BsYoutube />
+                </a>
+              )}
+              {siteConfig.contacts.website && (
+                <a
+                  href={siteConfig.contacts.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 rounded-lg bg-white/10 border border-border-soft/40 text-border-soft hover:bg-accent hover:text-white hover:border-accent flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5 shadow-sm text-lg cursor-pointer"
+                  title="Website"
+                >
+                  <RiGlobalFill />
+                </a>
+              )}
             </div>
           </div>
 
@@ -241,17 +247,19 @@ export default function Footer() {
                   {siteConfig.contacts.phone[0]}
                 </a>
               </li>
-              <li className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-white/10 border border-border-soft/30 flex items-center justify-center text-border-soft flex-shrink-0">
-                  <Mail className="w-4 h-4" />
-                </div>
-                <a
-                  href={`mailto:${siteConfig.contacts.email}`}
-                  className="break-all hover:text-border-soft transition-colors"
-                >
-                  {siteConfig.contacts.email}
-                </a>
-              </li>
+              {siteConfig.contacts.email && (
+                <li className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-white/10 border border-border-soft/30 flex items-center justify-center text-border-soft flex-shrink-0">
+                    <Mail className="w-4 h-4" />
+                  </div>
+                  <a
+                    href={`mailto:${siteConfig.contacts.email}`}
+                    className="break-all hover:text-border-soft transition-colors"
+                  >
+                    {siteConfig.contacts.email}
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
         </div>

@@ -317,8 +317,16 @@ export default function AdminRoutineForm() {
         toast.success(t("examResults.routine.savedSuccess"));
         setActiveTab("preview");
       } else {
+        const rawErr =
+          typeof data?.error === "string"
+            ? data.error
+            : typeof data?.error?.message === "string"
+              ? data.error.message
+              : typeof data?.message === "string"
+                ? data.message
+                : "";
         toast.error(
-          `${t("examResults.routine.saveError")} ${data.error || data.message}`,
+          `${t("examResults.routine.saveError")}${rawErr ? ` ${rawErr}` : ""}`,
         );
       }
     } catch (err) {

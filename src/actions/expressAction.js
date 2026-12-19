@@ -5,6 +5,7 @@ import { headers as nextHeaders } from "next/headers";
 import {
   expressGet,
   expressMutate,
+  extractErrorMessage,
   getExpressBaseUrl,
   getServerAuthUser,
 } from "@/lib/expressApi";
@@ -217,8 +218,25 @@ export async function uploadImageAction(formData, targetPath = "/api/upload") {
     });
 
     const payload = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const safeMessage = extractErrorMessage(
+        payload,
+        `ছবি আপলোড করতে সার্ভারে সমস্যা হয়েছে (${res.status})।`,
+      );
+      const safePayload = payload && typeof payload === "object" ? payload : {};
+      return {
+        ok: false,
+        status: res.status,
+        payload: {
+          ...safePayload,
+          success: false,
+          message: safeMessage,
+          ...(safePayload.error !== undefined ? { error: safeMessage } : {}),
+        },
+      };
+    }
     return {
-      ok: res.ok && payload?.success !== false,
+      ok: payload?.success !== false,
       status: res.status,
       payload,
     };
